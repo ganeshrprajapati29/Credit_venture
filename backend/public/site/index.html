@@ -1,0 +1,2415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Credit Ventures | Smart Financial Solutions</title>
+
+<meta name="description" content="Credit Ventures - Explore convenient digital financial solutions.">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+:root{
+    --primary:#2939a5;
+    --primary-dark:#17277e;
+    --green:#08734d;
+    --green-dark:#045b3d;
+    --light:#f5f7ff;
+    --text:#18233d;
+    --muted:#68738a;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    padding:0;
+    width:100%;
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:#ffffff;
+    overflow-x:hidden;
+}
+
+img{
+    max-width:100%;
+    height:auto;
+}
+
+a{
+    text-decoration:none;
+}
+
+.container{
+    width:100%;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.main-header{
+    background:#ffffff;
+    width:100%;
+    position:relative;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.04);
+}
+
+.header-inner{
+    min-height:100px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    width:100%;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    min-width:0;
+}
+
+.brand-icon{
+    width:65px;
+    height:65px;
+    min-width:65px;
+    background:linear-gradient(135deg,#08734d,#034f38);
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.brand-icon svg{
+    width:45px;
+    height:45px;
+}
+
+.brand-name{
+    font-size:clamp(20px,2.2vw,36px);
+    font-weight:800;
+    color:var(--primary);
+    letter-spacing:-1.2px;
+    line-height:1.2;
+    white-space:nowrap;
+}
+
+.download-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    background:var(--green);
+    color:#ffffff;
+    padding:15px 25px;
+    border-radius:50px;
+    font-weight:700;
+    font-size:16px;
+    white-space:nowrap;
+    border:none;
+    transition:all .3s ease;
+    flex-shrink:0;
+}
+
+.download-button:hover{
+    color:#ffffff;
+    background:var(--green-dark);
+    transform:translateY(-2px);
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero-section{
+    background:linear-gradient(135deg,#2939a5 0%,#1b2c88 100%);
+    color:#ffffff;
+    padding:75px 0;
+    min-height:680px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-circle-1{
+    position:absolute;
+    width:550px;
+    height:550px;
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:50%;
+    right:-150px;
+    top:-200px;
+    pointer-events:none;
+}
+
+.hero-circle-2{
+    position:absolute;
+    width:350px;
+    height:350px;
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:50%;
+    right:100px;
+    bottom:-200px;
+    pointer-events:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    padding-right:30px;
+}
+
+.hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 18px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50px;
+    color:#ffffff;
+    font-size:14px;
+    margin-bottom:30px;
+}
+
+.hero-title{
+    font-size:clamp(42px,5vw,72px);
+    font-weight:800;
+    line-height:1.12;
+    letter-spacing:-2.5px;
+    margin-bottom:25px;
+    color:#ffffff;
+}
+
+.hero-title span{
+    color:#61e3ac;
+}
+
+.hero-description{
+    font-size:17px;
+    line-height:1.8;
+    color:#e2e7ff;
+    max-width:570px;
+    margin-bottom:25px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.hero-primary-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 25px;
+    border-radius:50px;
+    background:#ffffff;
+    color:var(--primary);
+    font-weight:700;
+    transition:.3s;
+}
+
+.hero-primary-button:hover{
+    color:var(--primary);
+    background:#edf0ff;
+    transform:translateY(-2px);
+}
+
+.hero-outline-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px 25px;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,.4);
+    color:#ffffff;
+    font-weight:600;
+    transition:.3s;
+}
+
+.hero-outline-button:hover{
+    color:#ffffff;
+    background:rgba(255,255,255,.1);
+}
+
+.hero-security{
+    margin-top:25px;
+    font-size:13px;
+    color:#e1e7ff;
+}
+
+/* =====================================================
+   LOAN CALCULATOR
+===================================================== */
+
+.calculator-card{
+    width:100%;
+    max-width:570px;
+    margin-left:auto;
+    background:#ffffff;
+    color:var(--text);
+    padding:35px;
+    border-radius:26px;
+    box-shadow:0 30px 70px rgba(0,0,0,.17);
+    position:relative;
+    z-index:2;
+}
+
+.calculator-title{
+    font-size:27px;
+    font-weight:800;
+    margin-bottom:10px;
+    color:#17233e;
+}
+
+.calculator-description{
+    color:#647087;
+    font-size:16px;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+.calculator-group{
+    margin-bottom:28px;
+}
+
+.calculator-label{
+    font-size:14px;
+    color:#66738d;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.calculator-value{
+    color:var(--primary);
+    font-size:32px;
+    font-weight:800;
+    margin-bottom:15px;
+    line-height:1.3;
+}
+
+.calculator-range{
+    width:100%;
+    margin:10px 0;
+    accent-color:var(--primary);
+    cursor:pointer;
+}
+
+.range-labels{
+    display:flex;
+    justify-content:space-between;
+    color:#69758b;
+    font-size:14px;
+    margin-top:8px;
+}
+
+.loan-result{
+    background:#f3f5ff;
+    border-radius:16px;
+    padding:20px;
+    margin-top:10px;
+}
+
+.loan-result-label{
+    font-size:12px;
+    color:#69758b;
+    margin-bottom:7px;
+}
+
+.loan-result-value{
+    color:var(--primary);
+    font-size:28px;
+    font-weight:800;
+    margin:0;
+}
+
+.loan-rate{
+    font-size:20px;
+    font-weight:700;
+    color:var(--text);
+}
+
+.apply-button{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    background:var(--green);
+    color:#ffffff;
+    border-radius:12px;
+    padding:16px;
+    margin-top:20px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.apply-button:hover{
+    background:var(--green-dark);
+    color:#ffffff;
+}
+
+.calculator-disclaimer{
+    font-size:11px;
+    line-height:1.7;
+    color:#8791a4;
+    margin-top:15px;
+}
+
+/* =====================================================
+   COMMON SECTIONS
+===================================================== */
+
+.section{
+    padding:85px 0;
+}
+
+.section-heading{
+    font-size:clamp(28px,3vw,42px);
+    font-weight:800;
+    color:var(--text);
+    letter-spacing:-1px;
+    margin-bottom:15px;
+}
+
+.section-description{
+    max-width:680px;
+    margin:0 auto 45px;
+    font-size:16px;
+    line-height:1.8;
+    color:var(--muted);
+}
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.feature-card{
+    height:100%;
+    padding:30px;
+    border:1px solid #edf0f8;
+    border-radius:20px;
+    background:#ffffff;
+    transition:all .3s ease;
+}
+
+.feature-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 18px 40px rgba(31,49,130,.08);
+}
+
+.feature-icon{
+    width:62px;
+    height:62px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eef1ff;
+    color:var(--primary);
+    font-size:25px;
+    border-radius:18px;
+    margin-bottom:22px;
+}
+
+.feature-title{
+    font-size:19px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.feature-description{
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:0;
+}
+
+/* =====================================================
+   HOW IT WORKS
+===================================================== */
+
+.steps-section{
+    background:var(--light);
+}
+
+.step-card{
+    height:100%;
+    background:#ffffff;
+    padding:32px 25px;
+    border-radius:20px;
+    text-align:center;
+    transition:.3s;
+}
+
+.step-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,.05);
+}
+
+.step-number{
+    width:65px;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 22px;
+    border-radius:50%;
+    background:var(--primary);
+    color:#ffffff;
+    font-size:24px;
+    font-weight:800;
+}
+
+.step-title{
+    font-size:19px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.step-description{
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.8;
+    margin:0;
+}
+
+/* =====================================================
+   APP DOWNLOAD SECTION
+===================================================== */
+
+.app-section{
+    background:linear-gradient(135deg,#08734d,#034d35);
+    color:#ffffff;
+    padding:60px;
+    border-radius:26px;
+    overflow:hidden;
+}
+
+.app-title{
+    font-size:clamp(28px,3vw,42px);
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.app-description{
+    color:#d9f5e8;
+    font-size:16px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.store-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    background:#ffffff;
+    color:#14213b;
+    padding:14px 22px;
+    border-radius:12px;
+    margin:7px;
+    font-weight:700;
+    transition:.3s;
+}
+
+.store-button:hover{
+    background:#f0f3ff;
+    color:var(--primary);
+    transform:translateY(-2px);
+}
+
+.store-button i{
+    font-size:26px;
+}
+
+.store-button small{
+    display:block;
+    font-size:10px;
+    font-weight:500;
+}
+
+.app-visual{
+    text-align:center;
+}
+
+.app-visual i{
+    font-size:130px;
+    opacity:.9;
+}
+
+.app-visual-text{
+    margin-top:15px;
+    font-weight:700;
+}
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+.faq-section{
+    background:#ffffff;
+}
+
+.accordion-item{
+    border:1px solid #e9edf6 !important;
+    border-radius:12px !important;
+    margin-bottom:15px;
+    overflow:hidden;
+}
+
+.accordion-button{
+    font-weight:700;
+    font-size:15px;
+    color:var(--text);
+    padding:20px;
+    background:#ffffff;
+}
+
+.accordion-button:not(.collapsed){
+    background:#f1f3ff;
+    color:var(--primary);
+    box-shadow:none;
+}
+
+.accordion-button:focus{
+    box-shadow:none;
+}
+
+.accordion-body{
+    font-size:14px;
+    line-height:1.8;
+    color:#647087;
+}
+
+/* =====================================================
+   FINAL CTA
+===================================================== */
+
+.final-cta{
+    background:#f3f5ff;
+    padding:60px 30px;
+    border-radius:25px;
+    text-align:center;
+}
+
+.final-cta-title{
+    font-size:clamp(28px,3vw,40px);
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.final-cta-description{
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer{
+    background:#101c3c;
+    color:#ffffff;
+    padding:60px 0 25px;
+}
+
+.footer-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.footer-brand .brand-icon{
+    width:52px;
+    height:52px;
+    min-width:52px;
+    border-radius:15px;
+}
+
+.footer-brand .brand-icon svg{
+    width:35px;
+    height:35px;
+}
+
+.footer-brand .brand-name{
+    color:#ffffff;
+    font-size:23px;
+}
+
+.footer-description{
+    color:#b9c3dc;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.footer-heading{
+    font-size:17px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.footer-links{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.footer-links li{
+    margin-bottom:10px;
+}
+
+.footer-links a{
+    color:#b9c3dc;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#ffffff;
+}
+
+.footer-contact{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.footer-contact li{
+    margin-bottom:15px;
+    color:#b9c3dc;
+    font-size:14px;
+    line-height:1.7;
+    word-break:break-word;
+}
+
+.footer-contact i{
+    color:#65e3ae;
+    width:20px;
+}
+
+.footer-contact a{
+    color:#b9c3dc;
+}
+
+.footer-contact a:hover{
+    color:#ffffff;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12);
+    margin-top:35px;
+    padding-top:22px;
+}
+
+.footer-copyright{
+    font-size:13px;
+    color:#b9c3dc;
+    margin:0;
+}
+
+.footer-social{
+    display:flex;
+    gap:15px;
+    justify-content:flex-end;
+}
+
+.footer-social a{
+    color:#b9c3dc;
+    font-size:18px;
+    transition:.3s;
+}
+
+.footer-social a:hover{
+    color:#ffffff;
+}
+
+.footer-disclaimer{
+    margin-top:25px;
+    color:#8c98b1;
+    font-size:11px;
+    line-height:1.8;
+}
+
+/* =====================================================
+   MOBILE DOWNLOAD BAR
+===================================================== */
+
+.mobile-download-bar{
+    display:none;
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media(max-width:991px){
+
+    .header-inner{
+        min-height:80px;
+    }
+
+    .brand-icon{
+        width:54px;
+        height:54px;
+        min-width:54px;
+        border-radius:16px;
+    }
+
+    .brand-icon svg{
+        width:37px;
+        height:37px;
+    }
+
+    .brand-name{
+        font-size:25px;
+    }
+
+    .download-button{
+        padding:12px 18px;
+        font-size:14px;
+    }
+
+    .hero-section{
+        min-height:auto;
+        padding:60px 0;
+    }
+
+    .hero-content{
+        padding-right:15px;
+    }
+
+    .hero-title{
+        font-size:48px;
+    }
+
+    .calculator-card{
+        max-width:100%;
+        margin:35px auto 0;
+    }
+
+    .section{
+        padding:65px 0;
+    }
+
+    .app-section{
+        padding:40px;
+    }
+
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:767px){
+
+    body{
+        font-size:14px;
+    }
+
+    .container{
+        padding-left:16px;
+        padding-right:16px;
+    }
+
+    /* HEADER */
+
+    .header-inner{
+        min-height:65px;
+        gap:10px;
+    }
+
+    .brand{
+        gap:8px;
+    }
+
+    .brand-icon{
+        width:42px;
+        height:42px;
+        min-width:42px;
+        border-radius:12px;
+    }
+
+    .brand-icon svg{
+        width:30px;
+        height:30px;
+    }
+
+    .brand-name{
+        font-size:17px;
+        letter-spacing:-.5px;
+    }
+
+    .download-button{
+        padding:10px 12px;
+        font-size:11px;
+        gap:5px;
+    }
+
+    .download-button i{
+        font-size:11px;
+    }
+
+    /* HERO */
+
+    .hero-section{
+        padding:45px 0;
+        min-height:auto;
+    }
+
+    .hero-content{
+        padding:0;
+    }
+
+    .hero-badge{
+        font-size:11px;
+        padding:8px 12px;
+        margin-bottom:20px;
+    }
+
+    .hero-title{
+        font-size:36px;
+        line-height:1.16;
+        letter-spacing:-1.2px;
+        margin-bottom:20px;
+    }
+
+    .hero-description{
+        font-size:14px;
+        line-height:1.75;
+        margin-bottom:20px;
+    }
+
+    .hero-buttons{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .hero-primary-button,
+    .hero-outline-button{
+        width:100%;
+        text-align:center;
+        padding:14px 18px;
+    }
+
+    .hero-security{
+        margin-top:20px;
+        font-size:12px;
+    }
+
+    /* CALCULATOR */
+
+    .calculator-card{
+        width:100%;
+        margin:35px 0 0;
+        padding:22px 18px;
+        border-radius:19px;
+    }
+
+    .calculator-title{
+        font-size:21px;
+    }
+
+    .calculator-description{
+        font-size:14px;
+        margin-bottom:25px;
+    }
+
+    .calculator-value{
+        font-size:25px;
+    }
+
+    .range-labels{
+        font-size:12px;
+    }
+
+    .loan-result{
+        padding:15px;
+    }
+
+    .loan-result-value{
+        font-size:22px;
+    }
+
+    .loan-rate{
+        font-size:17px;
+    }
+
+    .apply-button{
+        padding:14px;
+    }
+
+    /* SECTIONS */
+
+    .section{
+        padding:50px 0;
+    }
+
+    .section-heading{
+        font-size:28px;
+    }
+
+    .section-description{
+        font-size:14px;
+        margin-bottom:30px;
+    }
+
+    /* FEATURES */
+
+    .feature-card{
+        padding:23px;
+        border-radius:17px;
+    }
+
+    .feature-icon{
+        width:52px;
+        height:52px;
+        border-radius:15px;
+        font-size:22px;
+        margin-bottom:18px;
+    }
+
+    .feature-title{
+        font-size:18px;
+    }
+
+    .feature-description{
+        font-size:14px;
+    }
+
+    /* STEPS */
+
+    .step-card{
+        padding:25px 20px;
+        border-radius:17px;
+    }
+
+    .step-number{
+        width:58px;
+        height:58px;
+        font-size:22px;
+    }
+
+    .step-title{
+        font-size:18px;
+    }
+
+    /* APP SECTION */
+
+    .app-section{
+        padding:28px 20px;
+        border-radius:20px;
+    }
+
+    .app-title{
+        font-size:27px;
+    }
+
+    .app-description{
+        font-size:14px;
+    }
+
+    .store-button{
+        display:flex;
+        width:100%;
+        margin:10px 0;
+    }
+
+    .app-visual i{
+        font-size:80px;
+    }
+
+    /* FAQ */
+
+    .accordion-button{
+        padding:15px;
+        font-size:14px;
+    }
+
+    .accordion-body{
+        font-size:13px;
+    }
+
+    /* CTA */
+
+    .final-cta{
+        padding:35px 20px;
+        border-radius:20px;
+    }
+
+    .final-cta-title{
+        font-size:27px;
+    }
+
+    .final-cta-description{
+        font-size:14px;
+    }
+
+    /* FOOTER */
+
+    .footer{
+        padding:40px 0 100px;
+    }
+
+    .footer-brand .brand-icon{
+        width:45px;
+        height:45px;
+        min-width:45px;
+    }
+
+    .footer-brand .brand-name{
+        font-size:19px;
+    }
+
+    .footer-heading{
+        font-size:15px;
+    }
+
+    .footer-links a,
+    .footer-contact li{
+        font-size:13px;
+    }
+
+    .footer-bottom{
+        text-align:center;
+    }
+
+    .footer-copyright{
+        font-size:12px;
+    }
+
+    .footer-social{
+        justify-content:center;
+        margin-top:15px;
+    }
+
+    .footer-disclaimer{
+        font-size:10px;
+    }
+
+    /* FIXED MOBILE APP BUTTON */
+
+    .mobile-download-bar{
+        display:block;
+        position:fixed;
+        bottom:0;
+        left:0;
+        width:100%;
+        z-index:99999;
+        background:#ffffff;
+        padding:10px 15px;
+        box-shadow:0 -5px 20px rgba(0,0,0,.12);
+    }
+
+    .mobile-download-bar a{
+        display:flex;
+        width:100%;
+        justify-content:center;
+        align-items:center;
+        padding:13px;
+        border-radius:12px;
+        font-size:14px;
+    }
+
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media(max-width:380px){
+
+    .brand-name{
+        font-size:15px;
+    }
+
+    .download-button{
+        padding:9px 10px;
+        font-size:10px;
+    }
+
+    .hero-title{
+        font-size:31px;
+    }
+
+    .section-heading{
+        font-size:25px;
+    }
+
+}
+
+/* =====================================================
+   LARGE DESKTOP
+===================================================== */
+
+@media(min-width:1200px){
+
+    .hero-section{
+        min-height:720px;
+    }
+
+    .hero-title{
+        font-size:68px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="main-header">
+
+<div class="container">
+
+<div class="header-inner">
+
+
+<!-- LOGO -->
+
+<a href="/" class="brand">
+
+<div class="brand-icon">
+
+<svg viewBox="0 0 60 60" fill="none">
+
+<path d="M43 43C35 51 20 50 13 42C5 33 7 19 17 11C26 3 41 7 46 15"
+stroke="white"
+stroke-width="8"
+stroke-linecap="round"/>
+
+<path d="M34 30L48 15"
+stroke="#FFC94D"
+stroke-width="7"
+stroke-linecap="round"/>
+
+<path d="M39 15H48V24"
+stroke="#FFC94D"
+stroke-width="7"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+
+</svg>
+
+</div>
+
+<span class="brand-name">Credit Ventures</span>
+
+</a>
+
+
+<!-- HEADER DOWNLOAD -->
+
+<a href="/download" download="CreditVentures.apk" class="download-button">
+
+<i class="fa-solid fa-download"></i>
+
+<span>Download App</span>
+
+</a>
+
+
+</div>
+</div>
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero-section">
+
+<div class="hero-circle-1"></div>
+<div class="hero-circle-2"></div>
+
+<div class="container">
+
+<div class="row align-items-center">
+
+
+<!-- LEFT CONTENT -->
+
+<div class="col-lg-7">
+
+<div class="hero-content">
+
+<div class="hero-badge">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+Smart Financial Solutions
+
+</div>
+
+
+<h1 class="hero-title">
+
+Your Dreams.<br>
+
+Your Goals.<br>
+
+<span>Our Support.</span>
+
+</h1>
+
+
+<p class="hero-description">
+
+Discover a smarter way to access financial solutions.
+Simple digital process, transparent information and
+a convenient loan application experience.
+
+</p>
+
+
+<div class="hero-buttons">
+
+<a href="#calculator" class="hero-primary-button">
+
+Explore Loan Options
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+
+<a href="#how-it-works" class="hero-outline-button">
+
+How It Works
+
+</a>
+
+</div>
+
+
+<div class="hero-security">
+
+<i class="fa-solid fa-lock me-2"></i>
+
+Secure digital application process
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- RIGHT CALCULATOR -->
+
+<div class="col-lg-5">
+
+<div class="calculator-card" id="calculator">
+
+
+<h3 class="calculator-title">
+
+Explore Your Loan
+
+</h3>
+
+
+<p class="calculator-description">
+
+Calculate your estimated monthly payment.
+
+</p>
+
+
+<!-- AMOUNT -->
+
+<div class="calculator-group">
+
+<div class="calculator-label">
+
+Loan Amount
+
+</div>
+
+
+<div class="calculator-value" id="amountDisplay">
+
+₹50,000
+
+</div>
+
+
+<input type="range"
+class="calculator-range"
+id="loanAmount"
+min="10000"
+max="500000"
+step="5000"
+value="50000">
+
+
+<div class="range-labels">
+
+<span>₹10,000</span>
+
+<span>₹5,00,000</span>
+
+</div>
+
+</div>
+
+
+<!-- TENURE -->
+
+<div class="calculator-group">
+
+<div class="calculator-label">
+
+Loan Tenure
+
+</div>
+
+
+<div class="calculator-value">
+
+<span id="tenureDisplay">12</span> Months
+
+</div>
+
+
+<input type="range"
+class="calculator-range"
+id="loanTenure"
+min="3"
+max="60"
+step="3"
+value="12">
+
+
+<div class="range-labels">
+
+<span>3 Months</span>
+
+<span>60 Months</span>
+
+</div>
+
+</div>
+
+
+<!-- RESULT -->
+
+<div class="loan-result">
+
+<div class="row align-items-center">
+
+<div class="col-7">
+
+<div class="loan-result-label">
+
+Estimated Monthly EMI
+
+</div>
+
+<h3 class="loan-result-value" id="emiDisplay">
+
+₹4,584
+
+</h3>
+
+</div>
+
+
+<div class="col-5 text-end">
+
+<div class="loan-result-label">
+
+Illustrative Rate
+
+</div>
+
+<div class="loan-rate">
+
+18% p.a.
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- APPLY BUTTON -->
+
+<a href="#apply" class="apply-button">
+
+Apply for Loan
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</a>
+
+
+<p class="calculator-disclaimer">
+
+EMI shown is illustrative only. Actual interest rate,
+fees, eligibility and repayment terms may vary.
+
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="section">
+
+<div class="container">
+
+
+<div class="text-center">
+
+<h2 class="section-heading">
+
+Why Credit Ventures?
+
+</h2>
+
+
+<p class="section-description">
+
+A convenient and simple digital experience designed
+to help you explore financial solutions with confidence.
+
+</p>
+
+</div>
+
+
+<div class="row g-4">
+
+
+<!-- FEATURE 1 -->
+
+<div class="col-12 col-sm-6 col-lg-3">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fa-solid fa-mobile-screen"></i>
+
+</div>
+
+<h4 class="feature-title">
+
+100% Digital
+
+</h4>
+
+<p class="feature-description">
+
+Explore and submit your application through
+a convenient digital process.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- FEATURE 2 -->
+
+<div class="col-12 col-sm-6 col-lg-3">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fa-solid fa-clock"></i>
+
+</div>
+
+<h4 class="feature-title">
+
+Simple Process
+
+</h4>
+
+<p class="feature-description">
+
+Easy application steps with a straightforward
+user experience.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- FEATURE 3 -->
+
+<div class="col-12 col-sm-6 col-lg-3">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fa-solid fa-file-lines"></i>
+
+</div>
+
+<h4 class="feature-title">
+
+Transparent Details
+
+</h4>
+
+<p class="feature-description">
+
+Review applicable interest, charges and
+repayment terms before proceeding.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- FEATURE 4 -->
+
+<div class="col-12 col-sm-6 col-lg-3">
+
+<div class="feature-card">
+
+<div class="feature-icon">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+</div>
+
+<h4 class="feature-title">
+
+Secure Experience
+
+</h4>
+
+<p class="feature-description">
+
+Your application information is handled
+through our digital process.
+
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="section steps-section" id="how-it-works">
+
+<div class="container">
+
+
+<div class="text-center">
+
+<h2 class="section-heading">
+
+How It Works
+
+</h2>
+
+
+<p class="section-description">
+
+Getting started is simple. Follow these easy steps.
+
+</p>
+
+</div>
+
+
+<div class="row g-4">
+
+
+<!-- STEP 1 -->
+
+<div class="col-12 col-md-4">
+
+<div class="step-card">
+
+<div class="step-number">
+
+01
+
+</div>
+
+<h4 class="step-title">
+
+Download the App
+
+</h4>
+
+<p class="step-description">
+
+Download Credit Ventures application and
+get started with your digital journey.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div class="col-12 col-md-4">
+
+<div class="step-card">
+
+<div class="step-number">
+
+02
+
+</div>
+
+<h4 class="step-title">
+
+Complete Application
+
+</h4>
+
+<p class="step-description">
+
+Provide your basic details and required
+information to submit your application.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- STEP 3 -->
+
+<div class="col-12 col-md-4">
+
+<div class="step-card">
+
+<div class="step-number">
+
+03
+
+</div>
+
+<h4 class="step-title">
+
+Review & Proceed
+
+</h4>
+
+<p class="step-description">
+
+Review eligibility, offer details, applicable
+charges and repayment terms.
+
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     APP DOWNLOAD
+===================================================== -->
+
+<section class="section" id="download">
+
+<div class="container">
+
+<div class="app-section">
+
+<div class="row align-items-center">
+
+
+<div class="col-lg-7">
+
+<h2 class="app-title">
+
+Get Credit Ventures App
+
+</h2>
+
+
+<p class="app-description">
+
+Your financial journey, right at your fingertips.
+Download our mobile app and enjoy a convenient
+digital application experience.
+
+</p>
+
+
+<a href="/download" download="CreditVentures.apk" class="store-button">
+
+<i class="fa-brands fa-android"></i>
+
+<div>
+
+<small>DOWNLOAD FOR</small>
+
+Android (APK)
+
+</div>
+
+</a>
+
+</div>
+
+
+<div class="col-lg-5">
+
+<div class="app-visual">
+
+<i class="fa-solid fa-mobile-screen-button"></i>
+
+<div class="app-visual-text">
+
+Credit Ventures Mobile App
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+<section class="section faq-section">
+
+<div class="container">
+
+
+<div class="text-center">
+
+<h2 class="section-heading">
+
+Frequently Asked Questions
+
+</h2>
+
+
+<p class="section-description">
+
+Find answers to some common questions.
+
+</p>
+
+</div>
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-9">
+
+
+<div class="accordion" id="faqAccordion">
+
+
+<!-- FAQ 1 -->
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq1">
+
+How can I apply for a loan?
+
+</button>
+
+</h2>
+
+
+<div id="faq1"
+class="accordion-collapse collapse show"
+data-bs-parent="#faqAccordion">
+
+<div class="accordion-body">
+
+You can apply through our mobile application by
+providing the required details and documents.
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FAQ 2 -->
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq2">
+
+How much loan can I get?
+
+</button>
+
+</h2>
+
+
+<div id="faq2"
+class="accordion-collapse collapse"
+data-bs-parent="#faqAccordion">
+
+<div class="accordion-body">
+
+Loan amount depends on eligibility, income,
+credit profile and applicable lending criteria.
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FAQ 3 -->
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq3">
+
+What is the loan interest rate?
+
+</button>
+
+</h2>
+
+
+<div id="faq3"
+class="accordion-collapse collapse"
+data-bs-parent="#faqAccordion">
+
+<div class="accordion-body">
+
+The applicable interest rate and charges will be
+communicated as part of the loan offer and terms.
+Please review the Key Fact Statement before accepting.
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FAQ 4 -->
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq4">
+
+Is downloading the app free?
+
+</button>
+
+</h2>
+
+
+<div id="faq4"
+class="accordion-collapse collapse"
+data-bs-parent="#faqAccordion">
+
+<div class="accordion-body">
+
+Downloading the application is free. Loan-related
+fees and charges, if applicable, will be disclosed
+before acceptance.
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FAQ 5 -->
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq5">
+
+What documents are required?
+
+</button>
+
+</h2>
+
+
+<div id="faq5"
+class="accordion-collapse collapse"
+data-bs-parent="#faqAccordion">
+
+<div class="accordion-body">
+
+Required documents may vary depending on your
+eligibility and the applicable lending process.
+The application will guide you through the requirements.
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- =====================================================
+     FINAL CTA
+===================================================== -->
+
+<section class="section pt-0" id="apply">
+
+<div class="container">
+
+<div class="final-cta">
+
+<h2 class="final-cta-title">
+
+Take the Next Step
+
+</h2>
+
+
+<p class="final-cta-description">
+
+Download Credit Ventures and explore the available
+financial solutions.
+
+</p>
+
+
+<a href="/download" download="CreditVentures.apk" class="download-button">
+
+<i class="fa-solid fa-download"></i>
+
+Download App Now
+
+</a>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row g-4">
+
+
+<!-- COMPANY -->
+
+<div class="col-12 col-lg-4">
+
+<div class="footer-brand">
+
+<div class="brand-icon">
+
+<svg viewBox="0 0 60 60" fill="none">
+
+<path d="M43 43C35 51 20 50 13 42C5 33 7 19 17 11C26 3 41 7 46 15"
+stroke="white"
+stroke-width="8"
+stroke-linecap="round"/>
+
+<path d="M34 30L48 15"
+stroke="#FFC94D"
+stroke-width="7"
+stroke-linecap="round"/>
+
+<path d="M39 15H48V24"
+stroke="#FFC94D"
+stroke-width="7"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+
+</svg>
+
+</div>
+
+<span class="brand-name">
+
+Credit Ventures
+
+</span>
+
+</div>
+
+
+<p class="footer-description">
+
+Making financial solutions simpler through
+a convenient digital experience.
+
+</p>
+
+</div>
+
+
+<!-- QUICK LINKS -->
+
+<div class="col-6 col-lg-2">
+
+<h5 class="footer-heading">
+
+Quick Links
+
+</h5>
+
+
+<ul class="footer-links">
+
+<li>
+<a href="/">Home</a>
+</li>
+
+<li>
+<a href="#calculator">Loan Calculator</a>
+</li>
+
+<li>
+<a href="#how-it-works">How It Works</a>
+</li>
+
+<li>
+<a href="#download">Download App</a>
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- LEGAL -->
+
+<div class="col-6 col-lg-3">
+
+<h5 class="footer-heading">
+
+Legal
+
+</h5>
+
+
+<ul class="footer-links">
+
+<li>
+<a href="/privacy-policy">Privacy Policy</a>
+</li>
+
+<li>
+<a href="/terms">Terms & Conditions</a>
+</li>
+
+<li>
+<a href="/loan-policy">Loan Policy</a>
+</li>
+
+<li>
+<a href="/grievance">Grievance Redressal</a>
+</li>
+
+</ul>
+
+</div>
+
+
+<!-- CONTACT -->
+
+<div class="col-12 col-lg-3">
+
+<h5 class="footer-heading">
+
+Contact Us
+
+</h5>
+
+
+<ul class="footer-contact">
+
+<li>
+
+<i class="fa-solid fa-envelope"></i>
+
+<a href="mailto:info@creditventure.in">
+
+info@creditventure.in
+
+</a>
+
+</li>
+
+
+<li>
+
+<i class="fa-solid fa-location-dot"></i>
+
+India
+
+</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+
+<!-- FOOTER BOTTOM -->
+
+<div class="footer-bottom">
+
+<div class="row align-items-center">
+
+
+<div class="col-md-6">
+
+<p class="footer-copyright">
+
+© 2026 Credit Ventures. All Rights Reserved.
+
+</p>
+
+</div>
+
+
+<div class="col-md-6">
+
+<div class="footer-social">
+
+<a href="#" aria-label="Facebook">
+
+<i class="fa-brands fa-facebook"></i>
+
+</a>
+
+
+<a href="#" aria-label="Instagram">
+
+<i class="fa-brands fa-instagram"></i>
+
+</a>
+
+
+<a href="#" aria-label="LinkedIn">
+
+<i class="fa-brands fa-linkedin"></i>
+
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="footer-disclaimer">
+
+Credit Ventures is not a lender unless explicitly stated.
+Loan applications are subject to eligibility, verification,
+approval and the terms of the actual lending partner.
+Interest rates, APR, fees, repayment terms and other
+applicable charges will be disclosed before acceptance.
+The calculator is for illustrative purposes only and does
+not constitute a loan offer or guarantee of approval.
+
+</div>
+
+</div>
+
+</div>
+</footer>
+
+
+<!-- =====================================================
+     FIXED MOBILE DOWNLOAD
+===================================================== -->
+
+<div class="mobile-download-bar d-md-none">
+
+<a href="/download" download="CreditVentures.apk" class="download-button">
+
+<i class="fa-solid fa-download"></i>
+
+Download Credit Ventures App
+
+</a>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const amountSlider = document.getElementById("loanAmount");
+const tenureSlider = document.getElementById("loanTenure");
+
+const amountDisplay = document.getElementById("amountDisplay");
+const tenureDisplay = document.getElementById("tenureDisplay");
+const emiDisplay = document.getElementById("emiDisplay");
+
+
+function calculateEMI(){
+
+    const principal = Number(amountSlider.value);
+    const tenure = Number(tenureSlider.value);
+
+    // Illustrative interest rate only
+    const annualRate = 18;
+
+    const monthlyRate = annualRate / 12 / 100;
+
+    const emi =
+        principal *
+        monthlyRate *
+        Math.pow(1 + monthlyRate, tenure) /
+        (
+            Math.pow(1 + monthlyRate, tenure) - 1
+        );
+
+
+    amountDisplay.textContent =
+        "₹" + principal.toLocaleString("en-IN");
+
+
+    tenureDisplay.textContent = tenure;
+
+
+    emiDisplay.textContent =
+        "₹" + Math.round(emi).toLocaleString("en-IN");
+
+}
+
+
+amountSlider.addEventListener("input", calculateEMI);
+tenureSlider.addEventListener("input", calculateEMI);
+
+calculateEMI();
+
+</script>
+
+</body>
+</html>

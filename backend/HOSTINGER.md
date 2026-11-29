@@ -36,3 +36,12 @@ Hostinger Node.js hosting does not include MongoDB, so use MongoDB Atlas:
 - On the first start the API creates the super admin from `ADMIN_EMAIL` / `ADMIN_PASSWORD`, default settings and banners.
 - Uploaded documents are saved in `uploads/` inside the app folder (or `UPLOAD_DIR`). Back this folder up and keep it when you redeploy.
 - Logs: hPanel → Node.js app → Logs.
+
+## Website + admin in the same app
+The full package (`bash deploy/build-hostinger.sh` → `credit-ventures-hostinger.zip`) also serves:
+- `/` – landing page (`public/site/index.html`)
+- `/download` – Android APK (`public/downloads/CreditVentures.apk`; set `APK_URL` to redirect elsewhere if the file is missing)
+- `/privacy-policy`, `/terms`, `/loan-policy`, `/grievance` – text from admin → Settings
+- `/admin` – admin panel (calls `/api/v1` on the same domain, no CORS needed)
+
+**Before re-uploading a new ZIP, back up `uploads/`** (customer KYC files) or set `UPLOAD_DIR` to a folder outside the app.
