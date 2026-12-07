@@ -18,6 +18,7 @@ echo "▶ website (API: $API_URL)"
 
 echo "▶ admin panel"
 (cd admin && npm ci --no-audit --no-fund >/dev/null && VITE_BASE=/admin/ VITE_API_URL="$API_URL" npx vite build --outDir "$OUT/admin" --emptyOutDir)
+rm -f "$OUT/admin/.htaccess"   # root .htaccess handles /admin routes
 
 if [ -n "$APK" ]; then
   cp "$APK" "$OUT/CreditVentures.apk"
