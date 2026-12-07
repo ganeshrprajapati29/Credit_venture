@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -98,7 +97,6 @@ class AppState extends ChangeNotifier {
     final out = <String>[];
     try {
       if (await Permission.camera.isGranted) out.add('camera');
-      if (await Permission.locationWhenInUse.isGranted) out.add('location');
       if (await Permission.notification.isGranted) out.add('notification');
     } catch (_) {}
     return out;
@@ -153,17 +151,10 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Sends device details and (only if the user allowed it) approximate location.
+  /// Sends basic device details (model / OS / app version) to keep the account secure.
   Future<void> _pingDevice() async {
     try {
       final body = <String, dynamic>{...device, 'permissions': await grantedPermissions()};
-      if (await Permission.locationWhenInUse.isGranted && await Geolocator.isLocationServiceEnabled()) {
-        final pos = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 10)),
-        );
-        body['latitude'] = pos.latitude;
-        body['longitude'] = pos.longitude;
-      }
       await api.put('/auth/device', body);
     } catch (_) {}
   }

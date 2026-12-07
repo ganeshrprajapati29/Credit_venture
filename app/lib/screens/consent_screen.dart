@@ -22,11 +22,6 @@ class _ConsentScreenState extends State<ConsentScreen> {
 
   static const _items = [
     (Icons.photo_camera_rounded, 'Camera', 'To click photos of your Aadhaar, PAN, bank proof and a selfie for KYC. Photos are taken only when you tap upload.'),
-    (
-      Icons.location_on_rounded,
-      'Location (optional)',
-      'Approximate location at login to prevent fraud and confirm you are applying from India. You can deny this.',
-    ),
     (Icons.notifications_active_rounded, 'Notifications', 'To update you on application status, disbursal and EMI due dates.'),
     (Icons.phone_android_rounded, 'Device information', 'Device model, OS version and app version to keep your account secure and fix issues.'),
     (Icons.person_rounded, 'Information you provide', 'Name, date of birth, PAN, Aadhaar, address, employment and bank details you enter in the application.'),
@@ -36,7 +31,7 @@ class _ConsentScreenState extends State<ConsentScreen> {
     setState(() => busy = true);
     // Ask for runtime permissions after the disclosure. Each can be denied.
     try {
-      await [Permission.camera, Permission.locationWhenInUse, Permission.notification].request();
+      await [Permission.camera, Permission.notification].request();
     } catch (_) {
       // Permission APIs can fail on some devices; the user can still grant them later when needed.
     }

@@ -5,3 +5,6 @@ dist/
 *.log
 .DS_Store
 *.zip
+*.jks
+ANDROID-SIGNING-KEY-PRIVATE.txt
+build/

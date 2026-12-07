@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eef7f3;
+  --color-brand-100: #e2efe9;
+  --color-brand-200: #bfe3d3;
+  --color-brand-500: #17785a;
+  --color-brand-600: #0f4f3c;
+  --color-brand-700: #0a3a2c;
+  --color-accent-50: #e3f6ec;
+  --color-accent-500: #2fb67c;
+  --color-accent-600: #13855a;
+  --color-lav-50: #f7f3fc;
+  --color-lav-100: #f1ebf8;
+  --color-ink: #1b1b1f;
+  --color-muted: #66616f;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-ink antialiased; }
+.hero-grad { background: linear-gradient(135deg, #17785a 0%, #0f4f3c 55%, #0a3a2c 100%); }
+.container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+input[type='range'] { accent-color: #2fb67c; }

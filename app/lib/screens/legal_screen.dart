@@ -27,7 +27,7 @@ class LegalScreen extends StatelessWidget {
     final company = '${s.settings['companyName'] ?? 'Credit Ventures'}';
     final fallback = terms
         ? 'These Terms govern your use of the $company app. Loans are sanctioned at the sole discretion of our lending partner after verification of the information and documents you submit. The interest rate, processing fee, EMI and total repayable amount are shown to you before you sign the loan agreement. Late payment may attract charges as stated in your agreement. You must provide true and complete information.'
-        : '$company collects only the information required to process your loan: details you enter, KYC documents you upload, device information and (if permitted) approximate location. We do not access your contacts, SMS, call logs or media. Data is transmitted over HTTPS, stored securely, shared only with our lending partner and credit bureaus with your consent, and retained as required by law. Contact our grievance officer for any concern.';
+        : '$company collects only the information required to process your loan: details you enter, KYC documents you upload, device information. We do not access your location, contacts, SMS, call logs or media. Data is transmitted over HTTPS, stored securely, shared only with our lending partner and credit bureaus with your consent, and retained as required by law. Contact our grievance officer for any concern.';
     return Scaffold(
       appBar: AppBar(title: Text(terms ? 'Terms of Service' : 'Privacy Policy')),
       body: ListView(
