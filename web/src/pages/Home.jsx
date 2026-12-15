@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, CheckCircle2, ShieldCheck, Smartphone, Zap } fr
 import { useStore } from '../lib/store'
 import { compactInr, num } from '../lib/format'
 import EmiCalculator from '../components/EmiCalculator'
+import EnquiryForm from '../components/EnquiryForm'
 import { AppBand, Faq, Features, HowItWorks, ProductGrid, SectionHead } from '../components/Sections'
 import { PageLoader, ErrorBox } from '../components/ui'
 
@@ -13,6 +14,13 @@ export default function Home() {
 
   const maxAll = Math.max(...products.map((p) => num(p.maxAmount)), 0)
   const minRate = Math.min(...products.map((p) => num(p.interestRate)).filter(Boolean))
+  const showForm = settings.enquiryForm?.enabled !== false && settings.enquiryForm?.fields?.length > 0
+  const stats = [
+    { k: 'Loans up to', v: compactInr(maxAll), icon: BadgeCheck },
+    { k: 'Interest from', v: `${minRate}% p.a.`, icon: Zap },
+    { k: 'Loan types', v: `${products.length}`, icon: Smartphone },
+    { k: 'Application', v: '100% online', icon: ShieldCheck },
+  ]
   const applyTo = user ? (activeLoan ? '/account' : '/apply') : '/login?next=/apply'
 
   return (
@@ -21,7 +29,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-lav-100">
         <div className="absolute -right-40 -top-40 size-[34rem] rounded-full bg-accent-500/10" />
         <div className="absolute -bottom-48 -left-32 size-[28rem] rounded-full bg-brand-500/10" />
-        <div className="container-x relative grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
+        <div className={`container-x relative grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-12 ${showForm ? 'pb-8 pt-12 lg:pb-10 lg:pt-16' : 'py-14 lg:py-20'}`}>
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-brand-600 shadow-sm">
               <Zap className="size-3.5 text-accent-500" /> 100% digital · No branch visit
@@ -48,23 +56,13 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { k: 'Loans up to', v: compactInr(maxAll), icon: BadgeCheck },
-              { k: 'Interest from', v: `${minRate}% p.a.`, icon: Zap },
-              { k: 'Loan types', v: `${products.length}`, icon: Smartphone },
-              { k: 'Application', v: '100% online', icon: ShieldCheck },
-            ].map((x, i) => (
-              <div key={x.k} className={`rounded-3xl bg-white p-5 shadow-[0_10px_30px_rgba(15,79,60,0.08)] sm:p-6 ${i % 2 ? 'translate-y-6' : ''}`}>
-                <span className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
-                  <x.icon className="size-5" />
-                </span>
-                <p className="mt-4 text-sm text-muted">{x.k}</p>
-                <p className="mt-0.5 text-2xl font-extrabold tracking-tight sm:text-3xl">{x.v}</p>
-              </div>
-            ))}
-          </div>
+          {showForm ? <EnquiryForm /> : <StatCards stats={stats} />}
         </div>
+        {showForm && (
+          <div className="container-x relative pb-14 lg:pb-20">
+            <StatCards stats={stats} strip />
+          </div>
+        )}
       </section>
 
       {banners.length > 0 && (
@@ -129,5 +127,21 @@ export default function Home() {
         </div>
       </section>
     </>
+  )
+}
+
+function StatCards({ stats, strip }) {
+  return (
+    <div className={strip ? 'grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4' : 'grid grid-cols-2 gap-4'}>
+      {stats.map((x, i) => (
+        <div key={x.k} className={`rounded-3xl bg-white p-5 shadow-[0_10px_30px_rgba(15,79,60,0.08)] sm:p-6 ${!strip && i % 2 ? 'translate-y-6' : ''}`}>
+          <span className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+            <x.icon className="size-5" />
+          </span>
+          <p className="mt-4 text-sm text-muted">{x.k}</p>
+          <p className="mt-0.5 text-2xl font-extrabold tracking-tight sm:text-3xl">{x.v}</p>
+        </div>
+      ))}
+    </div>
   )
 }

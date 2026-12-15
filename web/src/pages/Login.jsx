@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { ArrowLeft, KeyRound, ShieldCheck, Smartphone } from 'lucide-react'
+import { ArrowLeft, KeyRound, MessageSquareText, ShieldCheck, Smartphone } from 'lucide-react'
 import { api, errorText } from '../lib/api'
 import { useStore } from '../lib/store'
 import { RX } from '../lib/constants'
-import { Banner, Button, Card, Check, Field } from '../components/ui'
+import { Button, Card, Check, Field } from '../components/ui'
 
 const device = () => ({
   os: 'web',
@@ -146,10 +146,19 @@ export default function Login() {
                 <h2 className="text-2xl font-extrabold">Verify OTP</h2>
                 <p className="mt-1 text-sm text-muted">Sent to +91 {mobile}</p>
               </div>
-              {sent.demo && sent.otp && (
-                <Banner tone="warn">
-                  Demo mode – your OTP is <b className="text-base tracking-widest">{sent.otp}</b>
-                </Banner>
+              {sent.otp && (
+                <div className="flex items-center gap-3 rounded-2xl bg-white p-3.5 shadow-[0_6px_18px_rgba(0,0,0,0.1)] ring-1 ring-[#eee8f6]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">
+                    <MessageSquareText className="size-5" />
+                  </span>
+                  <span className="min-w-0 flex-1 text-sm">
+                    <span className="block text-[11px] font-semibold text-muted">CV-CRDVNT · now</span>
+                    Your Credit Ventures OTP is <b className="tracking-widest text-brand-600">{sent.otp}</b>
+                  </span>
+                  <button type="button" className="text-sm font-bold text-brand-600 hover:underline" onClick={() => setOtp(String(sent.otp))}>
+                    Auto-fill
+                  </button>
+                </div>
               )}
               <Field
                 label="6 digit OTP"

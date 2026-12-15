@@ -10,7 +10,7 @@ import '../../widgets/common.dart';
 import '../home/home_shell.dart';
 import 'auth_scaffold.dart';
 
-/// Step 2 of login: 6-digit OTP. In demo mode the OTP is shown on screen.
+/// Step 2 of login: 6-digit OTP.
 class OtpScreen extends StatefulWidget {
   final String mobile;
   final Map<String, dynamic> initial; // response of /auth/otp/send
@@ -169,7 +169,7 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 }
 
-/// Shown only in demo mode (no SMS gateway yet) – looks like an incoming SMS.
+/// Shown when the server returns the OTP (no SMS gateway configured) – looks like an incoming SMS.
 class _DemoOtpCard extends StatelessWidget {
   final String otp;
   final VoidCallback onUse;
@@ -211,11 +211,6 @@ class _DemoOtpCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                ),
-                const SizedBox(height: 2),
-                const Text(
-                  'Demo mode – OTP shown on screen',
-                  style: TextStyle(fontSize: 11, color: AppColors.warning, fontWeight: FontWeight.w600),
                 ),
               ],
             ),

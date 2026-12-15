@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const { DEFAULT_PRODUCTS } = require('../config/products');
+const { DEFAULT_ENQUIRY_FORM } = require('../config/enquiryForm');
 
 /**
  * Single document (key = 'app') that drives the whole mobile app dynamically.
@@ -155,6 +156,12 @@ const settingSchema = new mongoose.Schema(
 
     // Login OTP: 'demo' shows the OTP on screen (no SMS cost), 'sms' sends it via SMS_PROVIDER
     otpMode: { type: String, enum: ['demo', 'sms'], default: 'demo' },
+
+    // Website home-page enquiry form (fields editable from the admin panel)
+    enquiryForm: {
+      type: mongoose.Schema.Types.Mixed,
+      default: () => JSON.parse(JSON.stringify(DEFAULT_ENQUIRY_FORM)),
+    },
 
     // Loan categories (personal, business, home, gold, vehicle, education)
     loanProducts: {

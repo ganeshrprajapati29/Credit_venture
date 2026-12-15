@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Bell, CreditCard, FileStack, Image, KeyRound, LayoutDashboard, LogOut, Menu, Settings, Shield, Users, X } from 'lucide-react'
+import { Bell, ClipboardList, CreditCard, FileStack, Image, KeyRound, LayoutDashboard, LogOut, Menu, Settings, Shield, Users, X } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { cx } from './ui'
 import { title } from '../lib/format'
@@ -10,6 +10,7 @@ const NAV = [
   { to: '/loans', label: 'Loan Applications', icon: FileStack },
   { to: '/payments', label: 'EMI Payments', icon: CreditCard },
   { to: '/users', label: 'Customers', icon: Users },
+  { to: '/enquiries', label: 'Website Leads', icon: ClipboardList },
   { to: '/banners', label: 'App Banners', icon: Image, roles: ['superadmin', 'manager'] },
   { to: '/notifications', label: 'Notifications', icon: Bell },
   { to: '/settings', label: 'App Settings', icon: Settings },

@@ -64,7 +64,7 @@ exports.sendOtp = asyncHandler(async (req, res) => {
       length: 6,
       ...(demo ? { demo: true, otp } : {}),
     },
-    demo ? 'Demo mode: OTP shown on screen' : `OTP sent to +91 ${mobile.slice(0, 2)}XXXXXX${mobile.slice(-2)}`
+    `OTP sent to +91 ${mobile.slice(0, 2)}XXXXXX${mobile.slice(-2)}`
   );
 });
 

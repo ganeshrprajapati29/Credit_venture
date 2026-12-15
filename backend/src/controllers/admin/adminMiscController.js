@@ -101,6 +101,7 @@ const EDITABLE = [
   'otpMode',
   'loanProducts',
   'feePayment',
+  'enquiryForm',
 ];
 
 const qrUrl = (req, s) => (s.feePayment?.qrImage ? `${req.protocol}://${req.get('host')}/uploads/public/${s.feePayment.qrImage}` : null);
@@ -138,6 +139,13 @@ exports.updateSettings = asyncHandler(async (req, res) => {
       instructions: String(f.instructions || '').slice(0, 1000),
       qrImage: s.feePayment?.qrImage || '', // changed only through the upload endpoint
     };
+  }
+  if (body.enquiryForm) {
+    try {
+      body.enquiryForm = require('../../config/enquiryForm').cleanForm(body.enquiryForm);
+    } catch (e) {
+      throw ApiError.badRequest(e.message);
+    }
   }
   if (body.loanProducts) {
     if (!Array.isArray(body.loanProducts) || !body.loanProducts.length) throw ApiError.badRequest('Add at least one loan product');
@@ -184,6 +192,7 @@ exports.updateSettings = asyncHandler(async (req, res) => {
   Object.entries(body).forEach(([k, v]) => s.set(k, v));
   if (body.options) s.markModified('options');
   if (body.loanProducts) s.markModified('loanProducts');
+  if (body.enquiryForm) s.markModified('enquiryForm');
   await s.save();
   ok(res, { settings: s }, 'Settings saved');
 });

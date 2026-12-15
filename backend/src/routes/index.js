@@ -7,6 +7,7 @@ const auth = require('../controllers/authController');
 const app = require('../controllers/appController');
 const loan = require('../controllers/loanController');
 const misc = require('../controllers/miscController');
+const enquiry = require('../controllers/enquiryController');
 const aAuth = require('../controllers/admin/adminAuthController');
 const aLoan = require('../controllers/admin/adminLoanController');
 const aMisc = require('../controllers/admin/adminMiscController');
@@ -18,6 +19,8 @@ const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHea
 /* ------------------------------------------------------------- public */
 router.get('/app/config', app.config);
 router.get('/app/banners', app.banners);
+const enquiryLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false, message: { success: false, message: 'Too many requests, please try again later' } });
+router.post('/app/enquiries', enquiryLimiter, enquiry.submit);
 
 /* ------------------------------------------------------------- user auth */
 router.post('/auth/otp/send', authLimiter, auth.sendOtp);
@@ -110,6 +113,10 @@ admin.get('/banners', staff, aMisc.listBanners);
 admin.post('/banners', managers, publicUpload.single('image'), aMisc.createBanner);
 admin.put('/banners/:id', managers, publicUpload.single('image'), aMisc.updateBanner);
 admin.delete('/banners/:id', managers, aMisc.deleteBanner);
+
+admin.get('/enquiries', staff, enquiry.list);
+admin.patch('/enquiries/:id', staff, enquiry.update);
+admin.delete('/enquiries/:id', managers, enquiry.remove);
 
 admin.get('/notifications', staff, aMisc.listNotifications);
 admin.post('/notifications', managers, aMisc.sendNotification);

@@ -10,6 +10,7 @@ import Payments from './pages/Payments'
 import Users from './pages/Users'
 import UserDetail from './pages/UserDetail'
 import Banners from './pages/Banners'
+import Enquiries from './pages/Enquiries'
 import Notifications from './pages/Notifications'
 import Settings from './pages/Settings'
 import Team from './pages/Team'
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="payments" element={<Payments />} />
         <Route path="users" element={<Users />} />
         <Route path="users/:id" element={<UserDetail />} />
+        <Route path="enquiries" element={<Enquiries />} />
         <Route path="banners" element={<Banners />} />
         <Route path="notifications" element={<Notifications />} />
         <Route path="settings" element={<Settings />} />

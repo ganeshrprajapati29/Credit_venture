@@ -1,6 +1,7 @@
 const Setting = require('../models/Setting');
 const Banner = require('../models/Banner');
 const { asyncHandler, ok } = require('../utils/http');
+const { DEFAULT_ENQUIRY_FORM } = require('../config/enquiryForm');
 
 /** Public settings sent to the mobile app (no secrets). */
 const publicSettings = (s) => ({
@@ -41,6 +42,7 @@ const publicSettings = (s) => ({
   },
   options: s.options,
   otpMode: s.otpMode,
+  enquiryForm: s.enquiryForm && Array.isArray(s.enquiryForm.fields) ? s.enquiryForm : DEFAULT_ENQUIRY_FORM,
   products: (s.loanProducts || [])
     .filter((p) => p.active !== false)
     .sort((a, b) => (a.order || 0) - (b.order || 0))
