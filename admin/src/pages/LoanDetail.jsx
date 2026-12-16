@@ -200,6 +200,20 @@ export default function LoanDetail() {
     })
     setModal('approve')
   }
+  const offerEditable = manager && ['draft', 'submitted', 'under_review'].includes(loan.status)
+  const openOffer = () => {
+    const o = loan.offer || {}
+    setForm({
+      amount: o.amount ?? '',
+      tenureMonths: o.tenureMonths ?? '',
+      interestRate: o.interestRate ?? productDef?.interestRate ?? '',
+      totalFee: o.totalFee ?? suggestFee(o.amount),
+      minAmount: o.minAmount ?? productDef?.minAmount ?? '',
+      maxAmount: o.maxAmount ?? productDef?.maxAmount ?? '',
+      promoCode: o.promoCode || '',
+    })
+    setModal('offer')
+  }
   const fee = loan.feePayment || {}
   const feeReady = !fee.required || ['verified', 'waived'].includes(fee.status)
   const openDisburse = () => {
@@ -291,7 +305,18 @@ export default function LoanDetail() {
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           {/* offer */}
-          <Card title="Loan offer">
+          <Card
+            title="Loan offer"
+            action={
+              offerEditable ? (
+                <Button size="sm" variant="outline" icon={Pencil} onClick={openOffer}>
+                  Edit offer
+                </Button>
+              ) : loan.approved?.amount ? (
+                <span className="text-xs text-slate-400">Locked after approval</span>
+              ) : null
+            }
+          >
             <dl className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-4">
               <KV label="Requested amount" value={inr(loan.offer?.amount)} />
               <KV label="Tenure" value={loan.offer?.tenureMonths ? `${loan.offer.tenureMonths} months` : '—'} />
@@ -613,6 +638,63 @@ export default function LoanDetail() {
           )}
         </div>
       </div>
+
+      <Modal
+        open={modal === 'offer'}
+        onClose={() => setModal(null)}
+        title="Edit loan offer"
+        footer={
+          <>
+            <Button variant="outline" onClick={() => setModal(null)}>
+              Cancel
+            </Button>
+            <Button icon={Save} loading={busy} onClick={() => act(() => send('patch', `/admin/loans/${id}/offer`, form), 'Offer updated')}>
+              Save offer
+            </Button>
+          </>
+        }
+      >
+        <p className="mb-4 text-xs text-slate-500">EMI, interest, fee split and net disbursal are recalculated automatically. The customer sees the new offer in the app and website.</p>
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Requested amount (₹)">
+            <Input type="number" value={form.amount ?? ''} onChange={(e) => setForm({ ...form, amount: e.target.value, totalFee: suggestFee(e.target.value) })} />
+          </Field>
+          <Field label="Tenure (months)">
+            <Input type="number" value={form.tenureMonths ?? ''} onChange={(e) => setForm({ ...form, tenureMonths: e.target.value })} />
+          </Field>
+          <Field label="Interest rate (% p.a.)">
+            <Input type="number" step="0.01" value={form.interestRate ?? ''} onChange={(e) => setForm({ ...form, interestRate: e.target.value })} />
+          </Field>
+          <Field label="Processing fee + GST (₹)" hint="Auto from product settings; change if needed">
+            <Input type="number" value={form.totalFee ?? ''} onChange={(e) => setForm({ ...form, totalFee: e.target.value })} />
+          </Field>
+          <Field label="Eligible range – min (₹)">
+            <Input type="number" value={form.minAmount ?? ''} onChange={(e) => setForm({ ...form, minAmount: e.target.value })} />
+          </Field>
+          <Field label="Eligible range – max (₹)">
+            <Input type="number" value={form.maxAmount ?? ''} onChange={(e) => setForm({ ...form, maxAmount: e.target.value })} />
+          </Field>
+          <Field label="Promo code" className="col-span-2">
+            <Input value={form.promoCode ?? ''} placeholder="Optional" onChange={(e) => setForm({ ...form, promoCode: e.target.value.toUpperCase() })} />
+          </Field>
+          {emiPreview && (
+            <div className="col-span-2 grid grid-cols-3 gap-2 rounded-xl bg-brand-50 p-3 text-center">
+              <div>
+                <p className="text-[11px] text-brand-700">EMI</p>
+                <p className="font-extrabold">{inr(emiPreview.emi)}</p>
+              </div>
+              <div>
+                <p className="text-[11px] text-brand-700">Total repayable</p>
+                <p className="font-extrabold">{inr(emiPreview.total)}</p>
+              </div>
+              <div>
+                <p className="text-[11px] text-brand-700">Net disbursal</p>
+                <p className="font-extrabold">{inr(Number(form.amount || 0) - Number(form.totalFee || 0))}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </Modal>
 
       <Modal
         open={modal === 'approve'}

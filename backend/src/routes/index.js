@@ -91,6 +91,7 @@ admin.put(
 );
 admin.patch('/loans/:id/verification', staff, aLoan.updateVerification);
 admin.patch('/loans/:id/remarks', staff, aLoan.updateRemarks);
+admin.patch('/loans/:id/offer', managers, aLoan.editOffer);
 admin.patch('/loans/:id/status', managers, aLoan.updateStatus);
 admin.patch('/loans/:id/stage', staff, aLoan.updateStage);
 admin.patch('/loans/:id/fee', managers, aLoan.reviewFee);

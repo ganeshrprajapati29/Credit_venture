@@ -164,6 +164,56 @@ const TRANSITIONS = {
   disbursed: ['closed'],
 };
 
+/** Admin edits the loan offer (amount, tenure, rate, fee, eligible range, promo code) before approval. */
+exports.editOffer = asyncHandler(async (req, res) => {
+  const loan = await Loan.findById(req.params.id);
+  if (!loan) throw ApiError.notFound('Loan not found');
+  if (!['draft', 'submitted', 'under_review'].includes(loan.status)) {
+    throw ApiError.badRequest('The offer can be edited only before approval. After approval change the approved terms instead.');
+  }
+  const b = req.body || {};
+  const cur = loan.offer?.toObject ? loan.offer.toObject() : loan.offer || {};
+  const ps = (await Setting.get()).forProduct(loan.product);
+  const has = (k) => b[k] !== undefined && b[k] !== null && b[k] !== '';
+  const num = (k, d) => (has(k) ? Number(b[k]) : d);
+
+  const amount = Math.round(num('amount', cur.amount));
+  const tenure = Math.round(num('tenureMonths', cur.tenureMonths));
+  const rate = num('interestRate', cur.interestRate ?? ps.interestRate);
+  const minAmount = Math.round(num('minAmount', cur.minAmount ?? ps.minLoanAmount ?? 0));
+  const maxAmount = Math.round(num('maxAmount', cur.maxAmount ?? amount));
+  if (!(amount > 0)) throw ApiError.badRequest('Enter a valid loan amount');
+  if (!(tenure > 0 && tenure <= 480)) throw ApiError.badRequest('Tenure must be between 1 and 480 months');
+  if (!(rate >= 0 && rate <= 100)) throw ApiError.badRequest('Interest rate must be between 0 and 100');
+  if (!(minAmount >= 0) || !(maxAmount > 0) || maxAmount < minAmount) throw ApiError.badRequest('Eligible range: max must be more than min');
+  if (amount < minAmount || amount > maxAmount) throw ApiError.badRequest(`Amount must be inside the eligible range (₹${minAmount} – ₹${maxAmount})`);
+
+  const q = buildQuote(amount, tenure, { ...ps, interestRate: rate });
+  if (has('totalFee')) {
+    // admin sets the processing fee including GST; split it back into fee + GST
+    const total = Math.round(Number(b.totalFee));
+    if (!(total >= 0) || total >= amount) throw ApiError.badRequest('Processing fee must be less than the loan amount');
+    const gstPct = Number(ps.gstPercent || 0);
+    q.processingFee = Math.round(total / (1 + gstPct / 100));
+    q.gstOnFee = total - q.processingFee;
+    q.totalFee = total;
+    q.disbursalAmount = amount - total;
+  }
+  const promoCode = b.promoCode !== undefined ? String(b.promoCode).trim().toUpperCase().slice(0, 30) || undefined : cur.promoCode;
+  const next = { ...cur, ...q, minAmount, maxAmount, promoCode };
+  const keys = ['amount', 'tenureMonths', 'interestRate', 'totalFee', 'minAmount', 'maxAmount', 'promoCode'];
+  if (keys.every((k) => String(cur[k] ?? '') === String(next[k] ?? ''))) return ok(res, { loan }, 'No changes');
+
+  loan.offer = next;
+  const fmt = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
+  loan.addHistory(loan.status, req.admin.name, `Offer updated: ${fmt(amount)} for ${tenure} months at ${rate}% (EMI ${fmt(q.emi)}, fee ${fmt(q.totalFee)})`);
+  await loan.save();
+  if (loan.status !== 'draft') {
+    notify(loan.user, 'Loan offer updated', `Your offer for ${loan.loanNumber} is now ${fmt(amount)} for ${tenure} months. EMI ${fmt(q.emi)}. Open the app to see the details.`);
+  }
+  ok(res, { loan }, 'Offer updated');
+});
+
 exports.updateStatus = asyncHandler(async (req, res) => {
   const { status, remarks } = req.body;
   const loan = await Loan.findById(req.params.id);
